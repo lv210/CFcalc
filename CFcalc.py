@@ -1,3 +1,13 @@
+import json
+
+with open("comuni_belfiore.json", encoding="utf-8") as file:
+    Belf = json.load(file)
+
+with open("codici_esteri.json", encoding="utf-8") as file:
+    Intern = json.load(file)
+
+
+
 def mesCheck(mm):
     match mm:
         case "01":
@@ -40,11 +50,41 @@ while len(dob) != 10:
     print("Data di nascita errata, deve contenere solo numeri (se cifre singole aggiungere 0) e '/' per dividere i numeri.")
     dob = list(input())
 
-print("inserisci il tuo sesso (indicato con m/f)")
-mf = (input().upper())
-while mf != "F" or mf != "M":
-    print("Inserisci solo una lettera per maschio (M) oppure femmina (F)")
-    mf = input().upper()
+while True:
+    print("inserisci il tuo sesso (indicato con SOLO m/f)")
+    mf = (input().upper())
+    if mf == "F" or mf == "M":
+        break
+
+
+while True:
+    print("Se sei italiano, scrivi S. Altrimenti scrivi N.")
+    usrIT = (input().upper())
+    if usrIT == "S" or usrIT == "N":
+        break
+
+if usrIT == "S":
+    usrIT = True
+else:
+    usrIT = False
+
+
+
+if usrIT == True:
+    print("Inserisci il comune di provenienza")
+    test = input().strip().casefold()   
+
+    for i in range(len(Belf) -1, -1, -1):
+        if Belf[i]["nome"].strip().casefold() == test:
+            codCat = Belf[i]["codice_belfiore"]
+if usrIT == False:
+    print("Inserisci il paese di provenienza")
+    test = input().strip().casefold()   
+
+    for i in range(len(Intern) -1, -1, -1):
+        if Intern[i]["nome"].strip().casefold() == test:
+            codCat = Intern[i]["codice"]
+
 
 
 
@@ -130,14 +170,12 @@ if mf == "F":
     gg = int(gg)
     gg += 40
 
-print(mes)
 
-print(gg)
+cogn = "".join(cogn)
 
-print(anno)
-
-print(nome)
-
-print(cogn)
+nome = "".join(nome)
 
 
+tempCF = (str(cogn) + str(nome) + str(anno) + str(mes) + str(gg) + str(codCat))
+
+print(tempCF)
