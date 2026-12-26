@@ -6,3 +6,6 @@ Managed to make the surname and name rules (basically how to format the name for
 
 25/12/26
 (forgot to write this down earlier) Managed to make date of birth format rules apply almost correctly, unfortunately the male/female selection doesn't function correctly
+
+26/12/26
+Almost done! Now you con insert a country or an italian town and it recovers it's code. I'll fix though, since it TECHNICALLY works, but you would have to write it without mistakes (which, if you're typing too fast, won't be possible). For now, we're only missing the control letter, the last one at the end
