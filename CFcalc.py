@@ -6,8 +6,121 @@ with open("comuni_belfiore.json", encoding="utf-8") as file:
 with open("codici_esteri.json", encoding="utf-8") as file:
     Intern = json.load(file)
 
+def ctrlLetter(x, y):
+    if y % 2 == 1:
+        match x:
+            case "0" | "A":
+                return 1
+            case "1" | "B":
+                return 0
+            case "2" | "C":
+                return 5
+            case "3" | "D":
+                return 7
+            case "4" | "E":
+                return 9
+            case "5" | "F":
+                return 13
+            case "6" | "G":
+                return 15
+            case "7" | "H":
+                return 17
+            case "8" | "I":
+                return 19
+            case "9" | "J":
+                return 21
+            case "K":
+                return 2
+            case "L":
+                return 4
+            case "M":
+                return 18
+            case "N":
+                return 20
+            case "O":
+                return 11
+            case "P":
+                return 3
+            case "Q":
+                return 6
+            case "R":
+                return 8
+            case "S":
+                return 12
+            case "T":
+                return 14
+            case "U":
+                return 16
+            case "V":
+                return 10
+            case "W":
+                return 22
+            case "X":
+                return 25
+            case "Y":
+                return 24
+            case "Z":
+                return 23
+    else:
+        if x == "0" or x == "1" or x == "2" or x == "3" or x == "4" or x == "5" or x == "6" or x == "7" or x == "8" or x == "9 ":
+            return int(x)
+        else:
+            match x:
+                case "A":
+                    return 0
+                case "B":
+                    return 1
+                case "C":
+                    return 2
+                case "D":
+                    return 3
+                case "E":
+                    return 4
+                case "F":
+                    return 5
+                case "G":
+                    return 6
+                case "H":
+                    return 7
+                case "I":
+                    return 8
+                case "J":
+                    return 9
+                case "K":
+                    return 10
+                case "L":
+                    return 11
+                case "M":
+                    return 12
+                case "N":
+                    return 13
+                case "O":
+                    return 14
+                case "P":
+                    return 15
+                case "Q":
+                    return 16
+                case "R":
+                    return 17
+                case "S":
+                    return 18
+                case "T":
+                    return 19
+                case "U":
+                    return 20
+                case "V":
+                    return 21
+                case "W":
+                    return 22
+                case "X":
+                    return 23
+                case "Y":
+                    return 24
+                case "Z":
+                    return 25
 
 
+        
 def mesCheck(mm):
     match mm:
         case "01":
@@ -72,20 +185,18 @@ else:
 
 if usrIT == True:
     print("Inserisci il comune di provenienza")
-    test = input().strip().casefold()   
+    codPreCat = input().strip().casefold()   
 
     for i in range(len(Belf) -1, -1, -1):
-        if Belf[i]["nome"].strip().casefold() == test:
+        if Belf[i]["nome"].strip().casefold() == codPreCat:
             codCat = Belf[i]["codice_belfiore"]
 if usrIT == False:
     print("Inserisci il paese di provenienza")
-    test = input().strip().casefold()   
+    codPreCat = input().strip().casefold()   
 
     for i in range(len(Intern) -1, -1, -1):
-        if Intern[i]["nome"].strip().casefold() == test:
+        if Intern[i]["nome"].strip().casefold() == codPreCat:
             codCat = Intern[i]["codice"]
-
-
 
 
 for i in range(len(nome) - 1, -1, -1):
@@ -178,4 +289,19 @@ nome = "".join(nome)
 
 tempCF = (str(cogn) + str(nome) + str(anno) + str(mes) + str(gg) + str(codCat))
 
-print(tempCF)
+ctrlLetNum = 0
+
+for i in range(len(tempCF) -1, -1, -1):
+    x = tempCF[i]
+    y = i + 1
+    ctrlLetNum += ctrlLetter(x, y)
+
+ctrlLetNum = ctrlLetNum % 26
+ctrlLett = chr(ctrlLetNum + 97).upper()
+
+cfRes = (tempCF + ctrlLett)
+
+
+
+print(cfRes)
+
