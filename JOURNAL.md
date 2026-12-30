@@ -12,3 +12,6 @@ Almost done! Now you con insert a country or an italian town and it recovers it'
 
 29/12/26
 IT WORKS! The file now, after asking for data from the user, prints the correct result.  I'm only missing a close search function (because somebody might make a typo), international codes and then we should be officially done!
+
+30/12/26
+IT'S DONE! The script works almost perfectly now! I used difflib, which uses fuzzy search (iirc) and now, if you happen to make a typo (or maybe you write Stati Uniti instead of it's full name) it STILL grabs the right code. I now have to see if i'll only make it a python script or make it a website
