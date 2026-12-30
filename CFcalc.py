@@ -1,4 +1,5 @@
 import json
+import difflib
 
 with open("comuni_belfiore.json", encoding="utf-8") as file:
     Belf = json.load(file)
@@ -118,9 +119,7 @@ def ctrlLetter(x, y):
                     return 24
                 case "Z":
                     return 25
-
-
-        
+       
 def mesCheck(mm):
     match mm:
         case "01":
@@ -149,29 +148,29 @@ def mesCheck(mm):
             return "T"
 
 
-print("Questo programma calcola il codice fiscale dell'utente. Inserisci i seguenti dati e troverò il codice fiscale. (NOTA: PER ALCUNI FATTORI COME OMOCODIA, IL CODICE POTREBBE NON ESSERE DEL TUTTO ESATTO)")
+print("This program will calculate your 'Codice Fiscale'! Insert the info as requested, and the output is what your Codice Fiscale would be in Italy! ")
 
-print("nome")
+print("\nName")
 nome = list(input().upper())
 
-print("cognome")
+print("\nSurname")
 cogn = list(input().upper())
 
-print("data di nascita (gg/mm/aaaa)")
+print("\nDate Of Birth (formatted as [dd/mm/yyyy]. Where there's single digits (like 1), write 01.)")
 dob = list(input())
 while len(dob) != 10:
-    print("Data di nascita errata, deve contenere solo numeri (se cifre singole aggiungere 0) e '/' per dividere i numeri.")
+    print("Date of birth is formatted incorrectly. Remember to write it as [dd/mm/yyyy], to separate the numbers with '/' and to write single digits as shown beforehand.")
     dob = list(input())
 
 while True:
-    print("inserisci il tuo sesso (indicato con SOLO m/f)")
+    print("Indicate your sex with an m or an f.")
     mf = (input().upper())
     if mf == "F" or mf == "M":
         break
 
 
 while True:
-    print("Se sei italiano, scrivi S. Altrimenti scrivi N.")
+    print("If you were born in an italian town, enter S. Otherwise, enter N.")
     usrIT = (input().upper())
     if usrIT == "S" or usrIT == "N":
         break
@@ -184,19 +183,21 @@ else:
 
 
 if usrIT == True:
-    print("Inserisci il comune di provenienza")
-    codPreCat = input().strip().casefold()   
+    print("Insert your italian town of origin")
+    codPreCat = input().strip().casefold()
+    names = [nameCom["nome"].strip().casefold() for nameCom in Belf]
+    poss = difflib.get_close_matches(codPreCat, names, n=1)
+    indx = names.index(poss[0])
+    codCat = Belf[indx]["codice_belfiore"]
 
-    for i in range(len(Belf) -1, -1, -1):
-        if Belf[i]["nome"].strip().casefold() == codPreCat:
-            codCat = Belf[i]["codice_belfiore"]
 if usrIT == False:
-    print("Inserisci il paese di provenienza")
+    print("Insert your country of origin")
     codPreCat = input().strip().casefold()   
+    nomPaes = [nme["nome"].strip().casefold() for nme in Intern]
+    poss = difflib.get_close_matches(codPreCat, nomPaes, n=1)
+    indx = nomPaes.index(poss[0])
+    codCat = Intern[indx]["codice"]
 
-    for i in range(len(Intern) -1, -1, -1):
-        if Intern[i]["nome"].strip().casefold() == codPreCat:
-            codCat = Intern[i]["codice"]
 
 
 for i in range(len(nome) - 1, -1, -1):
@@ -303,5 +304,5 @@ cfRes = (tempCF + ctrlLett)
 
 
 
-print(cfRes)
-
+print("Your Codice Fiscale is: " + cfRes)
+print("NOTE: Given factors (like 'Omocodia'), this code may not be completely precise. This code also does not hold any value. It is not to be used as an official code.")
